@@ -1,0 +1,97 @@
+A1
+Command: file exam-data/case/evidence/*
+Answer: exam-data/case/evidence/suspicious.dat: ELF, unknown class 154
+The file extention shows a data file while file resulted in an ELF exectuable. 
+
+A2
+Command: md5sum exam-data/case/evidence/*
+Answer:
+b9cdf402986574ce5e7dc57fd0677d21  ./exam-data/case/evidence/archive.zip
+d41d8cd98f00b204e9800998ecf8427e  ./exam-data/case/evidence/empty.bin
+1b2f5fbd504ff19a3b0a9f0d62bdc1ca  ./exam-data/case/evidence/image.png
+cc4bd2611ff1b0e7fb6787dfa7a9008c  ./exam-data/case/evidence/notes.txt
+5aa431542da8aaf31781b5b5ba1a9887  ./exam-data/case/evidence/passwords.txt
+60bd92a238bb5d25ecf07e8054769c68  ./exam-data/case/evidence/readme.md
+9d798edd66ee24d54678aa16ea2e30b5  ./exam-data/case/evidence/suspicious.dat
+
+
+B1
+command: ./confcheck.sh exam-data/case/configs/app.conf
+result: 
+File   : app.conf
+Port   : 8080
+Status : unprivilaged port
+command: ./confcheck.sh exam-data/case/backups/config.old
+result: 
+File   : config.old
+Port   : 80
+Status : privilaged port
+command: ./confcheck.sh exam-data/case/configs/backup.conf
+result: 
+File   : backup.conf
+Port   : none
+Status : no port configured
+
+command: ./confcheck.sh exam-data/file-doesnt-exist
+result (stderr): exam-data/file-doesnt-exist does not exist.
+
+command: ./confcheck.sh 
+result (stderr): USAGE: ./confcheck.sh <config file>
+
+B2
+command: ./check_ip 203.0.113.10
+result:
+Failed Attempts : 15
+Risk Level      : HIGH
+
+command: ./check_ip 203.0.113.1
+result:
+Failed Attempts : 0
+Risk Level      : NONE
+
+command: ./check_ip 192.168.1.20
+result:
+Failed Attempts : 0
+Risk Level      : NONE
+
+command: ./check_ip 198.51.100.77
+result:
+Failed Attempts : 8
+Risk Level      : MEDIUM
+
+command: ./check_ip abc
+result (stderr):
+ARGUMENT IS NOT AN IP ADDRESS
+
+B3
+command: ./sweep.sh
+result:
+203.0.113.10  exam-data/case/logs/access.log  21
+203.0.113.10  exam-data/case/logs/auth.log  15
+203.0.113.10  exam-data/case/logs/firewall.log  1
+203.0.113.10  seen in 3 logs
+198.51.100.24  exam-data/case/logs/access.log  19
+198.51.100.24  exam-data/case/logs/auth.log  14
+198.51.100.24  exam-data/case/logs/firewall.log  1
+198.51.100.24  seen in 3 logs
+malicious.example  seen in 0 logs
+bad-login.example  seen in 0 logs
+44d88612fea8a8f36de82e1278abb02f  seen in 0 logs
+203.0.113.200  exam-data/case/logs/auth.log  5
+203.0.113.200  exam-data/case/logs/firewall.log  1
+203.0.113.200  seen in 2 logs
+suspicious.example  seen in 0 logs
+
+Total Matching Lines: 77
+
+B4 
+command: ./accounts.sh
+result:
+alice | active | Computing | logins: 6 | sources: 4
+bob | active | Computing | logins: 5 | sources: 3
+charlie | active | IT | logins: 1 | sources: 1
+david | disabled | Computing | logins: 0 | sources: 0
+eve | active | Security | logins: 3 | sources: 3
+frank | disabled | Computing | logins: 0 | sources: 0
+grace | active | Facilities | logins: 0 | sources: 0
+heidi | disabled | Finance | logins: 0 | sources: 0
